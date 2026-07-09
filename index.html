@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EchoWave Playlist Manager</title>
+  <meta name="description" content="EchoWave Playlist Manager - Kelola playlist musikmu dengan mudah menggunakan CRUD berbasis LocalStorage." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== LOADING SCREEN ===================== -->
+  <div id="loadingScreen" class="loading-screen">
+    <div class="loader-wave">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <p class="loader-text">Menyiapkan EchoWave...</p>
+  </div>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <div class="brand">
+        <div class="brand-logo">
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+        </div>
+        <span class="brand-name">EchoWave</span>
+      </div>
+      <nav class="navbar-links">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#form-section">Tambah Lagu</a>
+        <a href="#playlist-section">Playlist</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================== HERO SECTION ===================== -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Playlist Manager</p>
+      <h1 class="hero-title">EchoWave <span>Playlist Manager</span></h1>
+      <p class="hero-tagline">"Manage Your Music, Organize Your Vibes."</p>
+      <div class="hero-actions">
+        <a href="#form-section" class="btn btn-primary">+ Tambah Lagu</a>
+        <a href="#playlist-section" class="btn btn-ghost">Lihat Playlist</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DASHBOARD STATISTIK ===================== -->
+  <section class="dashboard" id="dashboard">
+    <div class="section-inner">
+      <h2 class="section-title">Dashboard Statistik</h2>
+      <div class="stats-grid">
+        <div class="stat-card glass">
+          <div class="stat-icon">🎵</div>
+          <div class="stat-value" id="statTotalSongs">0</div>
+          <div class="stat-label">Total Lagu</div>
+        </div>
+        <div class="stat-card glass">
+          <div class="stat-icon">🎤</div>
+          <div class="stat-value" id="statTotalArtists">0</div>
+          <div class="stat-label">Total Artist</div>
+        </div>
+        <div class="stat-card glass">
+          <div class="stat-icon">🎧</div>
+          <div class="stat-value" id="statTotalGenres">0</div>
+          <div class="stat-label">Total Genre</div>
+        </div>
+        <div class="stat-card glass">
+          <div class="stat-icon">💿</div>
+          <div class="stat-value" id="statTotalAlbums">0</div>
+          <div class="stat-label">Total Playlist / Album</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FORM TAMBAH / EDIT LAGU ===================== -->
+  <section class="form-section" id="form-section">
+    <div class="section-inner">
+      <div class="form-card glass">
+        <h2 class="section-title" id="formTitle">Tambah Lagu Baru</h2>
+        <p class="form-subtitle">Lengkapi detail lagu di bawah ini untuk menambahkannya ke playlist-mu.</p>
+
+        <form id="songForm" novalidate>
+          <!-- Hidden field menyimpan ID saat mode edit -->
+          <input type="hidden" id="songId" />
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="title">Judul Lagu <span class="required">*</span></label>
+              <input type="text" id="title" name="title" placeholder="Contoh: Blinding Lights" autocomplete="off" />
+              <span class="error-msg" id="err-title"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="artist">Nama Artist <span class="required">*</span></label>
+              <input type="text" id="artist" name="artist" placeholder="Contoh: The Weeknd" autocomplete="off" />
+              <span class="error-msg" id="err-artist"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="genre">Genre <span class="required">*</span></label>
+              <input type="text" id="genre" name="genre" placeholder="Contoh: Synth-pop" autocomplete="off" />
+              <span class="error-msg" id="err-genre"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="album">Album <span class="required">*</span></label>
+              <input type="text" id="album" name="album" placeholder="Contoh: After Hours" autocomplete="off" />
+              <span class="error-msg" id="err-album"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="duration">Durasi (mm:ss) <span class="required">*</span></label>
+              <input type="text" id="duration" name="duration" placeholder="Contoh: 03:20" autocomplete="off" />
+              <span class="error-msg" id="err-duration"></span>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="submitBtn">+ Tambah Lagu</button>
+            <button type="button" class="btn btn-ghost" id="cancelEditBtn" hidden>Batal Edit</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SEARCH ===================== -->
+  <section class="search-section">
+    <div class="section-inner">
+      <div class="search-box glass">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Cari berdasarkan judul lagu atau artist..." />
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TABEL PLAYLIST ===================== -->
+  <section class="playlist-section" id="playlist-section">
+    <div class="section-inner">
+      <h2 class="section-title">Playlist Kamu</h2>
+
+      <div class="table-wrapper glass">
+        <table class="playlist-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Judul Lagu</th>
+              <th>Artist</th>
+              <th>Genre</th>
+              <th>Album</th>
+              <th>Durasi</th>
+              <th class="col-action">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="playlistTableBody">
+            <!-- Data lagu akan dirender di sini oleh JavaScript -->
+          </tbody>
+        </table>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-icon">🎼</div>
+          <h3>Playlist masih kosong</h3>
+          <p>Belum ada lagu yang ditambahkan. Yuk tambahkan lagu favoritmu sekarang!</p>
+          <a href="#form-section" class="btn btn-primary">+ Tambah Lagu Pertama</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="section-inner footer-inner">
+      <div class="brand">
+        <div class="brand-logo">
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+        </div>
+        <span class="brand-name">EchoWave</span>
+      </div>
+      <p class="footer-text">&copy; 2026 EchoWave Playlist Manager. Dibuat untuk tugas implementasi CRUD dengan LocalStorage.</p>
+    </div>
+  </footer>
+
+  <!-- ===================== MODAL KONFIRMASI HAPUS ===================== -->
+  <div class="modal-overlay" id="deleteModalOverlay" hidden>
+    <div class="modal-box glass">
+      <div class="modal-icon">⚠️</div>
+      <h3>Hapus Lagu Ini?</h3>
+      <p>Data lagu <strong id="deleteSongName"></strong> akan dihapus secara permanen dan tidak dapat dikembalikan.</p>
+      <div class="modal-actions">
+        <button class="btn btn-danger" id="confirmDeleteBtn">Ya, Hapus</button>
+        <button class="btn btn-ghost" id="cancelDeleteBtn">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TOAST NOTIFICATION CONTAINER ===================== -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Script -->
+  <script src="script.js"></script>
+</body>
+</html>
